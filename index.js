@@ -16,7 +16,7 @@ const fs = require('fs');
 const appId = process.env.VONAGE_APPLICATION_ID;
 let privateKey;
 
-if (process.env.PRIVATE_KEY) {
+if (process.env.VONAGE_PRIVATE_KEY) {
   try {
       privateKey = fs.readFileSync(process.env.VONAGE_PRIVATE_KEY, 'utf8');
   } catch (error) {
