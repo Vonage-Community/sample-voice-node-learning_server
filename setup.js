@@ -223,7 +223,7 @@ function createApp(data) {
             console.log('Converting private key to base64...');
             const privateKey = fs.readFileSync(__dirname + '/private.key');
             const base64PrivateKey = privateKey.toString('base64');
-            process.env.PRIVATE_KEY64 = base64PrivateKey;
+            process.env.VONAGE_PRIVATE_KEY64 = base64PrivateKey;
 
             //Search and Buy phone number
             process.env.VONAGE_APPLICATION_NAME = data.toString().trim();
@@ -253,7 +253,7 @@ VONAGE_APPLICATION_NAME="${process.env.VONAGE_APPLICATION_NAME}"
 VONAGE_APPLICATION_ID="${process.env.VONAGE_APPLICATION_ID}"
 COUNTRY_CODE="${process.env.COUNTRY_CODE}"
 VONAGE_PHONE_NUMBER="${process.env.VONAGE_PHONE_NUMBER}"
-PRIVATE_KEY64="${process.env.PRIVATE_KEY64}"`;
+VONAGE_PRIVATE_KEY64="${process.env.VONAGE_PRIVATE_KEY64}"`;
   
   fs.writeFile(__dirname + '/.env', contents, (err) => {
     if (err) {
