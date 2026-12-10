@@ -152,7 +152,7 @@ async function updatePhoneNumber(number) {
   const options = {
     country: process.env.COUNTRY_CODE,
     msisdn: number.msisdn,
-    appId: process.env.API_APPLICATION_ID,
+    appId: process.env.VONAGE_APPLICATION_ID,
   };
 
   const resp = await vonage.numbers.updateNumber(options);
@@ -212,7 +212,7 @@ function createApp(data) {
       }
   }).then((app) => {
       console.log('Application created with ID: ', app.id);
-      process.env.API_APPLICATION_ID = app.id;
+      process.env.VONAGE_APPLICATION_ID = app.id;
       fs.writeFile(__dirname + '/private.key', app.keys.private_key, (err) => {
         if (err) {
           console.log('Error writing private key: ', err);
@@ -250,7 +250,7 @@ ADMIN_PASSWORD="${process.env.ADMIN_PASSWORD}"
 VONAGE_API_KEY="${process.env.VONAGE_API_KEY}"
 VONAGE_API_SECRET="${process.env.VONAGE_API_SECRET}"
 VONAGE_APPLICATION_NAME="${process.env.VONAGE_APPLICATION_NAME}"
-API_APPLICATION_ID="${process.env.API_APPLICATION_ID}"
+VONAGE_APPLICATION_ID="${process.env.VONAGE_APPLICATION_ID}"
 COUNTRY_CODE="${process.env.COUNTRY_CODE}"
 VONAGE_PHONE_NUMBER="${process.env.VONAGE_PHONE_NUMBER}"
 PRIVATE_KEY64="${process.env.PRIVATE_KEY64}"`;
@@ -271,7 +271,7 @@ function createUser() {
   const vonage = new Vonage({
   apiKey: process.env.VONAGE_API_KEY,
   apiSecret: process.env.VONAGE_API_SECRET,
-  applicationId: process.env.API_APPLICATION_ID,
+  applicationId: process.env.VONAGE_APPLICATION_ID,
   privateKey: __dirname + process.env.PRIVATE_KEY
   }, {debug: false});
   vonage.users.create({
